@@ -17,10 +17,10 @@ public class FileStats {
 
     @Override
     public String toString() {
-        // Простой возврат без сложных преобразований
-        return "Статистика файла:\n" +
-                "Количество строк: " + lineCount + "\n" +
-                "Количество слов: " + wordCount + "\n" +
-                "Количество символов: " + charCount;
+        return "File Statistics:\n" +
+                "Line count: " + lineCount + "\n" +
+                "Word count: " + wordCount + "\n" +
+                "Character count: " + charCount;
     }
+
 }

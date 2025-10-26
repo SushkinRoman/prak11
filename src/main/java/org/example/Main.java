@@ -1,19 +1,9 @@
 package org.example;
 
 import java.io.IOException;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 
 public class Main {
     public static void main(String[] args) {
-        try {
-            // Принудительная установка кодировки
-            System.setOut(new PrintStream(System.out, true, "UTF-8"));
-            System.setErr(new PrintStream(System.err, true, "UTF-8"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
         if (args.length < 1 || args.length > 2) {
             printUsage();
             return;
@@ -27,24 +17,20 @@ public class Main {
 
             if (saveToFile) {
                 TextFileAnalyzer.saveStatsToFile(stats, "stats.txt");
-                System.out.println("Статистика сохранена в файл stats.txt");
+                System.out.println("Statistics saved to stats.txt");
             } else {
-                // Вывод по частям
-                System.out.println("Статистика файла:");
-                System.out.println("Количество строк: " + stats.getLineCount());
-                System.out.println("Количество слов: " + stats.getWordCount());
-                System.out.println("Количество символов: " + stats.getCharCount());
+                System.out.println(stats.toString());
             }
         } catch (IOException e) {
-            System.err.println("Ошибка при работе с файлом: " + e.getMessage());
+            System.err.println("Error working with file: " + e.getMessage());
         }
     }
 
     private static void printUsage() {
-        System.out.println("Использование:");
-        System.out.println("  Вывод в консоль: java -jar prak11.jar <путь_к_файлу>");
-        System.out.println("  Сохранение в файл: java -jar prak11.jar <путь_к_файлу> -o");
-        System.out.println("Пример:");
+        System.out.println("Usage:");
+        System.out.println("  Console output: java -jar prak11.jar <file_path>");
+        System.out.println("  Save to file: java -jar prak11.jar <file_path> -o");
+        System.out.println("Examples:");
         System.out.println("  java -jar prak11.jar input.txt");
         System.out.println("  java -jar prak11.jar input.txt -o");
     }
