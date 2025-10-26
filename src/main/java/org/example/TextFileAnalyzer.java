@@ -2,7 +2,10 @@ package org.example;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.PrintWriter;
+
 
 public class TextFileAnalyzer {
 
@@ -32,5 +35,11 @@ public class TextFileAnalyzer {
 
         String[] words = line.trim().split("\\s+");
         return words.length;
+    }
+
+    public static void saveStatsToFile(FileStats stats, String outputPath) throws IOException {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(outputPath))) {
+            writer.println(stats.toString());
+        }
     }
 }

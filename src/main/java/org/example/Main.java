@@ -4,19 +4,34 @@ import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) {
-        if (args.length != 1) {
-            System.out.println("Использование: java -jar prak11.jar <путь_к_файлу>");
-            System.out.println("Пример: java -jar prak11.jar input.txt");
+        if (args.length < 1 || args.length > 2) {
+            printUsage();
             return;
         }
 
         String filePath = args[0];
+        boolean saveToFile = args.length == 2 && args[1].equals("-o");
 
         try {
             FileStats stats = TextFileAnalyzer.analyzeFile(filePath);
-            System.out.println(stats.toString());
+
+            if (saveToFile) {
+                TextFileAnalyzer.saveStatsToFile(stats, "stats.txt");
+                System.out.println("Статистика сохранена в файл stats.txt");
+            } else {
+                System.out.println(stats.toString());
+            }
         } catch (IOException e) {
-            System.err.println("Ошибка при чтении файла: " + e.getMessage());
+            System.err.println("Ошибка при работе с файлом: " + e.getMessage());
         }
+    }
+
+    private static void printUsage() {
+        System.out.println("Использование:");
+        System.out.println("  Вывод в консоль: java -jar prak11.jar <путь_к_файлу>");
+        System.out.println("  Сохранение в файл: java -jar prak11.jar <путь_к_файлу> -o");
+        System.out.println("Пример:");
+        System.out.println("  java -jar prak11.jar input.txt");
+        System.out.println("  java -jar prak11.jar input.txt -o");
     }
 }
