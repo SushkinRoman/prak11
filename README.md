@@ -4,8 +4,8 @@
 
 ## Функциональность
 - Подсчет количества строк, слов и символов в файле
-- Вывод статистики в консоль или файл stats.txt
-
-## Запуск приложения
+- Вывод статистики в консоль (java -jar target/prak11-1.0-SNAPSHOT.jar <путь_к_файлу>)
+- Вывод статистики в файл stats.txt (java -jar target/prak11-1.0-SNAPSHOT.jar <путь_к_файлу> -o)
+## Сборка проекта
 ```bash
-mvn compile exec:java -Dexec.mainClass="org.example.Main"
+mvn clean package
