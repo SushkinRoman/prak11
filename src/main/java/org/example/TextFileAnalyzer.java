@@ -2,9 +2,11 @@ package org.example;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 
 
 public class TextFileAnalyzer {
@@ -18,9 +20,15 @@ public class TextFileAnalyzer {
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
             while ((line = reader.readLine()) != null) {
+                // Пропускаем пустые строки
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
                 lineCount++;
-                charCount += line.length() + 1; // +1 для символа новой строки
                 wordCount += countWords(line);
+                // Символы в строке + символ новой строки (\r\n в Windows)
+                charCount += line.length() + System.lineSeparator().length();
             }
         }
 
@@ -37,8 +45,10 @@ public class TextFileAnalyzer {
         return words.length;
     }
 
+
     public static void saveStatsToFile(FileStats stats, String outputPath) throws IOException {
-        try (PrintWriter writer = new PrintWriter(new FileWriter(outputPath))) {
+        try (PrintWriter writer = new PrintWriter(new OutputStreamWriter(
+                new FileOutputStream(outputPath), StandardCharsets.UTF_8))) {
             writer.println(stats.toString());
         }
     }
