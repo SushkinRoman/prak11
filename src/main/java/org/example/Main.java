@@ -6,8 +6,13 @@ import java.nio.charset.StandardCharsets;
 
 public class Main {
     public static void main(String[] args) {
-        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
-        System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
+        try {
+            // Принудительная установка кодировки
+            System.setOut(new PrintStream(System.out, true, "UTF-8"));
+            System.setErr(new PrintStream(System.err, true, "UTF-8"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         if (args.length < 1 || args.length > 2) {
             printUsage();
@@ -24,7 +29,11 @@ public class Main {
                 TextFileAnalyzer.saveStatsToFile(stats, "stats.txt");
                 System.out.println("Статистика сохранена в файл stats.txt");
             } else {
-                System.out.println(stats.toString());
+                // Вывод по частям
+                System.out.println("Статистика файла:");
+                System.out.println("Количество строк: " + stats.getLineCount());
+                System.out.println("Количество слов: " + stats.getWordCount());
+                System.out.println("Количество символов: " + stats.getCharCount());
             }
         } catch (IOException e) {
             System.err.println("Ошибка при работе с файлом: " + e.getMessage());

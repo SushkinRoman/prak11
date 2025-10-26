@@ -1,8 +1,5 @@
 package org.example;
 
-import java.nio.charset.StandardCharsets;
-
-
 public class FileStats {
     private int lineCount;
     private int wordCount;
@@ -14,19 +11,16 @@ public class FileStats {
         this.charCount = charCount;
     }
 
-
     public int getLineCount() { return lineCount; }
     public int getWordCount() { return wordCount; }
     public int getCharCount() { return charCount; }
 
     @Override
     public String toString() {
-
-        String result = String.format("Статистика файла:%n" +
-                        "Количество строк: %d%n" +
-                        "Количество слов: %d%n" +
-                        "Количество символов: %d",
-                lineCount, wordCount, charCount);
-        return new String(result.getBytes(StandardCharsets.UTF_8), StandardCharsets.UTF_8);
+        // Простой возврат без сложных преобразований
+        return "Статистика файла:\n" +
+                "Количество строк: " + lineCount + "\n" +
+                "Количество слов: " + wordCount + "\n" +
+                "Количество символов: " + charCount;
     }
 }
