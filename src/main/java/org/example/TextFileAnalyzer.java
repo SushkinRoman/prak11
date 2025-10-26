@@ -8,9 +8,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 
-
 public class TextFileAnalyzer {
-
 
     public static FileStats analyzeFile(String filePath) throws IOException {
         int lineCount = 0;
@@ -27,14 +25,15 @@ public class TextFileAnalyzer {
 
                 lineCount++;
                 wordCount += countWords(line);
-                // Считаем только символы в строке + 1 символ новой строки (\n)
-                charCount += line.length() + 1;
+
+                // Считаем ТОЛЬКО видимые символы (убираем все управляющие символы)
+                String cleanLine = line.replaceAll("[\\p{Cntrl}]", "");
+                charCount += cleanLine.length();
             }
         }
 
         return new FileStats(lineCount, wordCount, charCount);
     }
-
 
     private static int countWords(String line) {
         if (line == null || line.trim().isEmpty()) {
@@ -44,7 +43,6 @@ public class TextFileAnalyzer {
         String[] words = line.trim().split("\\s+");
         return words.length;
     }
-
 
     public static void saveStatsToFile(FileStats stats, String outputPath) throws IOException {
         try (PrintWriter writer = new PrintWriter(new OutputStreamWriter(
